@@ -1,0 +1,8 @@
+{
+  "name": "Meta Junto",
+  "description": "Transforme qualquer meta — diária ou anual — em uma jornada coletiva, comprovada com check-in no local, compartilhada por link, com limites inteligentes e PDF final.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ]
+}

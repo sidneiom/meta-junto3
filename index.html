@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meta Junto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#121212',
+                        'dark-card': '#1e1e1e',
+                        'dark-border': '#2d2d2d',
+                        'brand-primary': '#4f46e5', // Indigo 600
+                        'brand-secondary': '#6366f1', // Indigo 500
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Leaflet for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Facebook SDK -->
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js#xfbml=1&version=v18.0"></script>
+    <!-- Apple Sign-In (carregar apenas se necessário) -->
+    <script>
+        // Carregar Apple Sign-In apenas em dispositivos Apple
+        if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) || /^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+            const appleScript = document.createElement('script');
+            appleScript.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+            appleScript.async = true;
+            document.head.appendChild(appleScript);
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar for a better dark mode experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+        body {
+            background-color: #121212;
+            color: #e5e7eb; /* Gray 200 */
+        }
+        .leaflet-tile-pane {
+            filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+        }
+    </style>
+    
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5"
+      }
+    }
+    </script>
+
+<link rel="stylesheet" href="/index.css">
+<script>
+    // Inicializar Facebook SDK
+    window.fbAsyncInit = function() {
+        // Facebook App ID será configurado dinamicamente ou via variável de ambiente
+        const fbAppId = '';
+        if (fbAppId) {
+            FB.init({
+                appId: fbAppId,
+                cookie: true,
+                xfbml: true,
+                version: 'v18.0'
+            });
+        }
+    };
+</script>
+</head>
+<body class="bg-dark-bg text-gray-200">
+    <div id="root"></div>
+    <div id="google-signin-button" style="display: none;"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
